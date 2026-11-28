@@ -47,6 +47,7 @@ python scripts/hello_rpc.py   # Step 0
 - `vin` / `vout` / `scriptPubKey` / `value` が何を意味するか説明できるようにする
 - 📖 MB: 鍵とアドレス、トランザクションの章
 - ✅ 完成条件: 「UTXOとは何か」「coinbase取引はなぜ100ブロック使えないか」を自分の言葉でdocs/step0.mdに書ける
+- スクリプト [hello_rpc.py](scripts/hello_rpc.py)
 
 ### Step 1: 取引を自分で作る(1日)
 - 送金パターンを作るスクリプト `scripts/create_deal.py` を書く
@@ -54,6 +55,8 @@ python scripts/hello_rpc.py   # Step 0
     「不審」なパターン(細かく分割→別アドレス群→再集約 = ピーリングチェーン/スマーフィング)
 - 不審パターンを出したアドレスを `labels.csv` に記録しておく(=自前の正解ラベル)
 - ✅ 完成条件: 数百ブロック・数千取引のデータが溜まっている
+- Python スクリプト [create_deal.py](scripts/create_deal.py)
+- 実行スクリプト [run_create_deal.sh](scripts/run_create_deal.sh)
 
 ### Step 2: DB設計と取り込み(2〜3日) ← DEの核
 - テーブル設計を自分で考える。最低限:
