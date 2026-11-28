@@ -1,6 +1,6 @@
 services:
   bitcoind:
-    image: bitcoin/bitcoin:latest
+    image: bitcoin/bitcoin:31
     command:
       - -printtoconsole
       - -regtest=1
@@ -12,7 +12,7 @@ services:
       - -rpcuser=${BTC_RPC_USER}
       - -rpcpassword=${BTC_RPC_PASSWORD}
     ports:
-      - "18443:18443"   # JSON-RPC
+      - "127.0.0.1:18443:18443"   # JSON-RPC
     volumes:
       - btc-data:/home/bitcoin/.bitcoin
 
@@ -23,7 +23,7 @@ services:
       POSTGRES_PASSWORD: ${PG_PASSWORD}
       POSTGRES_DB: ${PG_DB}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pg-data:/var/lib/postgresql/data
 
