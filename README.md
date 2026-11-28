@@ -49,7 +49,7 @@ python scripts/hello_rpc.py   # Step 0
 - ✅ 完成条件: 「UTXOとは何か」「coinbase取引はなぜ100ブロック使えないか」を自分の言葉でdocs/step0.mdに書ける
 
 ### Step 1: 取引を自分で作る(1日)
-- 送金パターンを作るスクリプト `scripts/simulate.py` を書く
+- 送金パターンを作るスクリプト `scripts/create_deal.py` を書く
   - 普通のユーザー(少額をたまに送る)、取引所っぽいアドレス(集約して大量に出す)、
     「不審」なパターン(細かく分割→別アドレス群→再集約 = ピーリングチェーン/スマーフィング)
 - 不審パターンを出したアドレスを `labels.csv` に記録しておく(=自前の正解ラベル)
@@ -97,7 +97,7 @@ python scripts/hello_rpc.py   # Step 0
 ## 進捗ログ
 
 - [x] Step 0 - [学習メモ](docs/step0.md)
-- [ ] Step 1
+- [x] Step 1 - [学習メモ](docs/step1.md)
 - [ ] Step 2
 - [ ] Step 3
 - [ ] Step 4
