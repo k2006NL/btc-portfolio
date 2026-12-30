@@ -101,7 +101,7 @@ python scripts/hello_rpc.py   # Step 0
 
 - [x] Step 0 - [学習メモ](docs/step0.md)
 - [x] Step 1 - [学習メモ](docs/step1.md)
-- [ ] Step 2
+- [ ] Step 2 - [学習メモ](docs/step2.md)
 - [ ] Step 3
 - [ ] Step 4
 - [ ] Step 5

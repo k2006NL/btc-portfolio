@@ -80,3 +80,66 @@ coinbase の出力には、マイニング報酬とOP_RETURNを使ったアド�
 
 ## 既知の計算が合わなそうなところ
 miner だけ　`getbalance` より多く出る。理由は、100 ブロック掘るまでマイニング報酬が使えないからである
+
+## JSON と列の対応
+
+`getblock <hash> 2` の結果を `block` とし、次のようにループで取り出す。
+
+- `tx`: `block["tx"]` の1要素(取引)
+- `vin`: `tx["vin"]` の1要素(入力)
+- `out`: `tx["vout"]` の1要素(出力)
+
+### blocks
+
+| 列 | JSONの場所 | 変換 |
+|---|---|---|
+| block_hash | `block["hash"]` | なし |
+| height | `block["height"]` | なし |
+| time | `block["time"]` | UNIX秒 → 日時(UTC) |
+| prev_hash | `block.get("previousblockhash")` | 高さ0には無い → NULL |
+
+### transactions
+
+| 列 | JSONの場所 | 変換 |
+|---|---|---|
+| txid | `tx["txid"]` | なし |
+| block_hash | `block["hash"]` | なし|
+| vsize | `tx["vsize"]` | なし |
+
+### tx_outputs
+
+| 列 | JSONの場所 | 変換 |
+|---|---|---|
+| txid | `tx["txid"]` | なし|
+| n | `out["n"]` | なし |
+| satoshi | `out["value"]` | 1億倍して round(BTC → satoshi) |
+| address | `out["scriptPubKey"].get("address")` | OP_RETURN には無い → NULL |
+
+### tx_inputs
+
+| 列 | JSONの場所 | 変換 |
+|---|---|---|
+| txid | `tx["txid"]` | なし(親の取引から) |
+| n | JSONに無い | `tx["vin"]` の何番目か |
+| prev_txid | `vin.get("txid")` | coinbase には無い → NULL |
+| prev_n | `vin.get("vout")` | coinbase には無い → NULL |
+
+
+## python コード
+チェーンを指定しなくていいのか
+今回は私のPCに閉じているからチェーンが一意
+実務では意図したチェーンを指定出来ているか確かめる必要がある
+
+## 実行結果
+実行時間
+- 初回：16.8秒
+- DBの中身をリセットせずに2回目:8.6秒
+  - 追加する物がないのに時間がかかっている
+冪等性→確認
+原子性→確認
+
+## 各ウォレットの残高を確認する
+仮説：minerは100ブロック分のBTCを実際には使えないため、その分我々が設計したSQLに多く反映される
+実験結果：miner以外の差分は0
+minerは予想通り多かった
+考察：miner以外は0→しっかりとコードがかけている
